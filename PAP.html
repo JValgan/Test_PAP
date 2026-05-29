@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenament PAP 2026 · Competència logicomatemàtica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            padding: 2rem 1rem;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* targeta principal minimalista */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 1.2rem 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            margin-top: 0.3rem;
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+
+        .config {
+            background: #f8fafc;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .config-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 3rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .config-item label {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .config-item input {
+            width: 70px;
+            padding: 0.4rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 2rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        button {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 0.45rem 1.4rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        button:hover {
+            background: #0f172a;
+            transform: translateY(-1px);
+        }
+
+        .stats-bar {
+            background: #ffffff;
+            padding: 0.6rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            border-bottom: 1px solid #eef2ff;
+            color: #334155;
+        }
+
+        .questions-area {
+            padding: 1.8rem;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+
+        .question {
+            background: #ffffff;
+            border: 1px solid #e9edf2;
+            border-radius: 1.25rem;
+            padding: 1rem 1.3rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.9rem;
+            line-height: 1.4;
+            color: #0c4a6e;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .option {
+            background: #fefefe;
+            border: 1px solid #dee4ec;
+            border-radius: 2rem;
+            padding: 0.5rem 1.2rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.1s;
+        }
+
+        .option:hover {
+            background: #eef2ff;
+            border-color: #94a3b8;
+        }
+
+        .option.selected {
+            background: #1e293b;
+            color: white;
+            border-color: #1e293b;
+        }
+
+        .feedback {
+            margin-top: 0.7rem;
+            font-size: 0.75rem;
+            padding: 0.4rem 1rem;
+            border-radius: 1.5rem;
+        }
+
+        .feedback-correct {
+            background: #e6f9ed;
+            color: #166534;
+            border-left: 3px solid #22c55e;
+        }
+
+        .feedback-wrong {
+            background: #fff0f0;
+            color: #991b1b;
+            border-left: 3px solid #ef4444;
+        }
+
+        .submit-btn {
+            text-align: center;
+            padding: 1rem 2rem;
+            border-top: 1px solid #eef2ff;
+        }
+
+        .score-badge {
+            background: #0f172a;
+            color: white;
+            padding: 0.7rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            margin-top: 0.7rem;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #5b6e8c;
+            padding: 0.8rem;
+        }
+
+        @media (max-width: 640px) {
+            .config { flex-direction: column; align-items: stretch; }
+            .questions-area { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="header">
+            <h1>📐 Entrenament PAP 2026</h1>
+            <p>Competència logicomatemàtica · Estil proves oficials</p>
+        </div>
+        <div class="config">
+            <div class="config-item">
+                <label>📋 Preguntes</label>
+                <input type="number" id="numPreg" min="1" max="50" value="10" step="1">
+            </div>
+            <button id="startBtn">▶ INICIAR</button>
+            <button id="resetBtn">⟳ REINICIAR</button>
+        </div>
+        <div id="quizPanel" style="display: none;">
+            <div class="stats-bar">
+                <span>📌 Respondides: <span id="answeredCount">0</span> / <span id="totalCount">0</span></span>
+                <span>✅ Encerts: <span id="correctCount">0</span></span>
+            </div>
+            <div class="questions-area" id="questionsArea"></div>
+            <div class="submit-btn">
+                <button id="checkBtn" style="background:#2b5e3b;">✔️ CORREGIR</button>
+                <div id="resultDisplay"></div>
+            </div>
+        </div>
+        <footer>🎯 Basat en models oficials PAP · Sense calculadora · Raonament lògic i matemàtic</footer>
+    </div>
+</div>
+
+<script>
+    // ======================== BASE DE PREGUNTES ========================
+    // Estil PAP (Competència logicomatemàtica) · 50 preguntes tipus test
+    const preguntes = [];
+
+    // ------ Canvis, proporcions, descomptes ------
+    preguntes.push({ text: "Un bitllet senzill de bus costa 2,50 €. Un talonari de 10 viatges costa 20 €. Quin percentatge de descompte suposa comprar el talonari en lloc de 10 bitllets senzills?", options: ["20%", "25%", "15%", "30%"], correct: 0 });
+    preguntes.push({ text: "Per cada 2 persones que hi ha al matí en un centre, n'hi ha 5 a la tarda. Si en total hi ha 140 persones, quantes n'hi ha al matí?", options: ["40", "50", "60", "35"], correct: 0 });
+    preguntes.push({ text: "Un pot de iogurt val 0,90 €. Si comprem un pack de 4 iogurts per 3,20 €, quin estalvi percentual obtenim aproximadament?", options: ["11%", "15%", "20%", "8%"], correct: 0 });
+    preguntes.push({ text: "La Marta ha preparat suc de taronja barrejant 300 mL de concentrat amb 700 mL d'aigua. Quina és la concentració de suc pur en la barreja?", options: ["30%", "35%", "25%", "40%"], correct: 0 });
+    preguntes.push({ text: "Si 5 kg de pomes costen 12 €, quant costaran 8 kg de les mateixes pomes?", options: ["19,20 €", "18,50 €", "20 €", "17,80 €"], correct: 0 });
+
+    // ------ Patrons, figures, successions ------
+    preguntes.push({ text: "Una figura triangular té 3 punts, la següent en té 6, la següent en té 10. Quants punts tindrà la figura 5?", options: ["15", "21", "28", "14"], correct: 1 });
+    preguntes.push({ text: "En una filera de taules quadrades, amb 1 taula hi caben 4 cadires, amb 2 taules en fila hi caben 6, amb 3 taules en fila hi caben 8. Quantes cadires cabran amb 8 taules?", options: ["18", "20", "22", "16"], correct: 0 });
+    preguntes.push({ text: "Observa la seqüència: 2, 6, 12, 20, ?. Quin nombre continua?", options: ["30", "28", "32", "26"], correct: 0 });
+    preguntes.push({ text: "En una successió de quadrats, el primer té 1 punt, el segon 4, el tercer 9. Quants punts tindrà el 6è?", options: ["25", "36", "49", "30"], correct: 1 });
+
+    // ------ Probabilitat (situacions senzilles) ------
+    preguntes.push({ text: "En una bossa hi ha 4 boles vermelles, 3 blaves i 3 verdes. Si en traiem una a l'atzar, quina probabilitat hi ha que sigui verda?", options: ["0,3", "0,4", "0,2", "0,25"], correct: 0 });
+    preguntes.push({ text: "En una capsa hi ha 5 caramels de menta, 3 de llimona i 2 de maduixa. Si se'n treu un a l'atzar, quina probabilitat hi ha que sigui de menta o de llimona?", options: ["0,8", "0,5", "0,6", "0,7"], correct: 0 });
+    preguntes.push({ text: "Es llancen dos daus justos. Quina probabilitat hi ha que la suma sigui 7?", options: ["1/6", "1/8", "5/36", "1/7"], correct: 0 });
+    preguntes.push({ text: "En una loteria, la probabilitat de guanyar un premi és 1/500. Quina d'aquestes afirmacions és certa?", options: ["De cada 500 butlletes, 1 és premiada aproximadament", "Si compres 500 butlletes guanyes segur", "La probabilitat és del 2%", "És impossible que et toqui"], correct: 0 });
+
+    // ------ Diagrames, gràfics, interpretació ------
+    preguntes.push({ text: "En un gràfic de sectors, el 40% correspon a un angle central de:", options: ["144°", "120°", "150°", "100°"], correct: 0 });
+    preguntes.push({ text: "En una enquesta de 200 persones, el 35% prefereix el color blau. Quantes persones NO prefereixen el blau?", options: ["130", "70", "65", "140"], correct: 0 });
+    preguntes.push({ text: "En un diagrama de barres, la barra de 'còmics' mesura 3 cm i representa 150 préstecs. Quants préstecs representa una barra de 5 cm?", options: ["250", "200", "300", "180"], correct: 0 });
+    preguntes.push({ text: "Un gràfic mostra la pluja mensual. Si al gener van caure 45 mm i al febrer 30 mm, quin percentatge va disminuir?", options: ["33,3%", "25%", "50%", "15%"], correct: 0 });
+
+    // ------ Mínim comú múltiple, tempes, calendaris ------
+    preguntes.push({ text: "Un autobús passa cada 12 minuts i un altre cada 18 minuts. Si ara han coincidit, quants minuts tardaran a tornar a coincidir?", options: ["36", "24", "48", "30"], correct: 0 });
+    preguntes.push({ text: "Dues alarmes sonen cada 15 minuts i cada 20 minuts. Si sonen juntes a les 8:00, a quina hora tornaran a sonar juntes per primera vegada?", options: ["9:00", "8:30", "9:30", "8:45"], correct: 0 });
+    preguntes.push({ text: "Tres amics van a la biblioteca cada 4, 6 i 8 dies respectivament. Si avui hi han coincidit, d'aquí a quants dies tornaran a coincidir?", options: ["24", "12", "18", "30"], correct: 0 });
+    preguntes.push({ text: "En un rellotge, cada 20 minuts sona un avís de temperatura i cada 25 minuts sona un avís de pressió. Si a les 10:00 han sonat junts, a quina hora tornaran a sonar junts?", options: ["11:40", "11:20", "12:00", "10:50"], correct: 0 });
+
+    // ------ Àrees, volums, geometria senzilla ------
+    preguntes.push({ text: "Un rectangle fa 8 cm de base i 5 cm d'altura. Quina és la seva àrea?", options: ["40 cm²", "26 cm²", "30 cm²", "32 cm²"], correct: 0 });
+    preguntes.push({ text: "Un quadrat de 6 cm de costat té un perímetre de:", options: ["24 cm", "36 cm", "12 cm", "30 cm"], correct: 0 });
+    preguntes.push({ text: "Un cercle té un radi de 4 cm. Quina és la seva àrea aproximada (π=3,14)?", options: ["50,24 cm²", "25,12 cm²", "12,56 cm²", "200,96 cm²"], correct: 0 });
+    preguntes.push({ text: "Un prisma de base quadrada de 2 cm de costat i 5 cm d'altura té un volum de:", options: ["20 cm³", "10 cm³", "40 cm³", "28 cm³"], correct: 0 });
+    preguntes.push({ text: "Quina és l'àrea d'un triangle de base 10 cm i altura 6 cm?", options: ["30 cm²", "60 cm²", "16 cm²", "36 cm²"], correct: 0 });
+
+    // ------ Mitjanes, estadística bàsica ------
+    preguntes.push({ text: "Les notes d'un alumne són 6, 7, 5, 8. Quina és la mitjana?", options: ["6,5", "6", "7", "6,75"], correct: 0 });
+    preguntes.push({ text: "Cinc amics fan 10, 12, 9, 11 i 8 segons en una cursa. Quina és la mitjana?", options: ["10", "9,5", "10,5", "11"], correct: 0 });
+    preguntes.push({ text: "Si la mitjana de 4 nombres és 15 i tres d'ells són 10, 20 i 12, quin és el quart?", options: ["18", "15", "20", "17"], correct: 0 });
+    preguntes.push({ text: "Un grup té mitjana 8 i un altre grup té mitjana 6. Si hi ha 10 persones al primer i 5 al segon, quina és la mitjana global?", options: ["7,33", "7,5", "7", "7,66"], correct: 0 });
+
+    // ------ Interpretació de gràfics lineals i columnes ------
+    preguntes.push({ text: "Un gràfic de línies mostra temperatura: 10°, 12°, 15°, 13°. Quin és l'increment màxim entre dos dies consecutius?", options: ["3°", "2°", "5°", "4°"], correct: 0 });
+    preguntes.push({ text: "En un gràfic de barres, les vendes del dilluns són 200, dimarts 250, dimecres 300. Quin percentatge d'increment hi ha de dilluns a dimecres?", options: ["50%", "25%", "30%", "20%"], correct: 0 });
+    preguntes.push({ text: "Si un gràfic de sectors mostra que el 25% correspon a 'esports', quants graus té aquest sector?", options: ["90°", "45°", "60°", "30°"], correct: 0 });
+
+    // ------ Escales, proporcions, mapes ------
+    preguntes.push({ text: "En un mapa, 1 cm representa 5 km. Quina distància real corresponen a 7 cm?", options: ["35 km", "40 km", "30 km", "45 km"], correct: 0 });
+    preguntes.push({ text: "Una maqueta està feta a escala 1:50. Si una peça real mesura 2 m, quants cm mesurarà a la maqueta?", options: ["4 cm", "2 cm", "5 cm", "10 cm"], correct: 0 });
+    preguntes.push({ text: "Si 3 cm en un plànol representen 15 m reals, quina és l'escala?", options: ["1:500", "1:50", "1:5000", "1:100"], correct: 0 });
+
+    // ------ Raonament lògic: percentatges acumulats ------
+    preguntes.push({ text: "Un producte val 100 €. Primer puja un 20% i després baixa un 20%. Quin és el preu final?", options: ["96 €", "100 €", "99 €", "98 €"], correct: 0 });
+    preguntes.push({ text: "Un telèfon val 300 €. Si primer li fan un 10% de descompte i després un 20% sobre el preu rebaixat, quant pagarem?", options: ["216 €", "210 €", "240 €", "200 €"], correct: 0 });
+    preguntes.push({ text: "Un sou augmenta un 5% cada any. Si el sou inicial és 20.000 €, quant serà al cap de 2 anys?", options: ["22.050 €", "21.000 €", "22.000 €", "21.500 €"], correct: 0 });
+    preguntes.push({ text: "Un producte costa 80 €. Si li apliquen un increment del 25% i després un descompte del 20% sobre el nou preu, el preu final és:", options: ["80 €", "84 €", "76 €", "90 €"], correct: 0 });
+
+    // ------ Problemes de moviment, temps i distància ------
+    preguntes.push({ text: "Un cotxe circula a 90 km/h durant 2 hores. Quina distància recorre?", options: ["180 km", "160 km", "200 km", "150 km"], correct: 0 });
+    preguntes.push({ text: "Una persona corre a 8 km/h. Quants minuts tarda a recórrer 2 km?", options: ["15 min", "12 min", "10 min", "20 min"], correct: 0 });
+    preguntes.push({ text: "Dues ciutats estan separades per 240 km. Si un cotxe va a 80 km/h, quantes hores triga?", options: ["3 h", "2 h", "4 h", "3,5 h"], correct: 0 });
+
+    // ------ Combinatòria i raonament ------
+    preguntes.push({ text: "Quants nombres de dues xifres diferents es poden formar amb els dígits 1, 2, 3?", options: ["6", "9", "12", "8"], correct: 0 });
+    preguntes.push({ text: "En un concurs, hi ha 5 finalistes. Quantes maneres diferents hi ha de donar el primer i el segon premi?", options: ["20", "25", "10", "15"], correct: 0 });
+    preguntes.push({ text: "Amb 4 samarretes i 3 pantalons diferents, quants vestits diferents es poden fer?", options: ["12", "7", "16", "9"], correct: 0 });
+
+    // ------ Màxim comú divisor, repartiments ------
+    preguntes.push({ text: "Es volen repartir 24 llibres i 36 quaderns en paquets iguals sense que sobri res. Quin és el nombre màxim de paquets que es poden fer?", options: ["12", "6", "24", "18"], correct: 0 });
+    preguntes.push({ text: "Dues cordes mesuren 30 m i 45 m. Es volen tallar en trossos de la mateixa longitud, el més llargs possible. Quina longitud tindrà cada tros?", options: ["15 m", "10 m", "5 m", "9 m"], correct: 0 });
+
+    // ------ Afirmacions, veritat/fals en context numèric ------
+    preguntes.push({ text: "Quina de les següents afirmacions és correcta sobre el 0,75?", options: ["És equivalent a 3/4", "És més gran que 0,8", "És igual al 7,5%", "És més petit que 0,5"], correct: 0 });
+    preguntes.push({ text: "Si una oferta diu '2x1', quin descompte percentual representa aproximadament?", options: ["50%", "33%", "25%", "40%"], correct: 0 });
+    preguntes.push({ text: "Si la meitat d'un nombre és 12, quin és el triple d'aquest nombre?", options: ["72", "36", "48", "24"], correct: 0 });
+    preguntes.push({ text: "Un rectangle té perímetre 24 cm i amplada 4 cm. Quina és la seva llargada?", options: ["8 cm", "6 cm", "10 cm", "12 cm"], correct: 0 });
+
+    // ======================== FUNCIONS ========================
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function shuffleQuestionOptions(q) {
+        const correctText = q.options[q.correct];
+        const shuffled = shuffleArray([...q.options]);
+        const newCorrect = shuffled.findIndex(opt => opt === correctText);
+        return { text: q.text, options: shuffled, correct: newCorrect };
+    }
+
+    let currentQuestions = [];
+    let userAnswers = [];
+    let quizActive = false;
+    let totalSelected = 0;
+
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const numInput = document.getElementById('numPreg');
+    const quizPanel = document.getElementById('quizPanel');
+    const questionsArea = document.getElementById('questionsArea');
+    const answeredSpan = document.getElementById('answeredCount');
+    const totalSpan = document.getElementById('totalCount');
+    const correctSpan = document.getElementById('correctCount');
+    const checkBtn = document.getElementById('checkBtn');
+    const resultDiv = document.getElementById('resultDisplay');
+
+    function updateStats() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        answeredSpan.innerText = answered;
+        totalSpan.innerText = totalSelected;
+    }
+
+    function renderQuestions() {
+        let html = '';
+        currentQuestions.forEach((q, idx) => {
+            const selected = userAnswers[idx];
+            html += `<div class="question">
+                        <div class="question-text">${idx+1}. ${q.text}</div>
+                        <div class="options" id="opts-${idx}">`;
+            q.options.forEach((opt, optIdx) => {
+                const letter = String.fromCharCode(65+optIdx);
+                const selClass = (selected === optIdx) ? 'selected' : '';
+                html += `<div class="option ${selClass}" data-opt="${optIdx}">${letter}. ${opt}</div>`;
+            });
+            html += `</div><div class="feedback" id="fb-${idx}"></div></div>`;
+        });
+        questionsArea.innerHTML = html;
+
+        for (let i = 0; i < currentQuestions.length; i++) {
+            const optsDiv = document.getElementById(`opts-${i}`);
+            if (!optsDiv) continue;
+            const opts = optsDiv.querySelectorAll('.option');
+            opts.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    if (!quizActive) return;
+                    const optVal = parseInt(opt.dataset.opt);
+                    userAnswers[i] = optVal;
+                    opts.forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    const fbDiv = document.getElementById(`fb-${i}`);
+                    if (fbDiv) fbDiv.innerHTML = '';
+                    updateStats();
+                });
+            });
+        }
+        updateStats();
+    }
+
+    function startQuiz() {
+        let num = parseInt(numInput.value);
+        if (isNaN(num)) num = 10;
+        num = Math.min(Math.max(num, 1), preguntes.length);
+        totalSelected = num;
+        const shuffledBase = shuffleArray([...preguntes]);
+        const selected = shuffledBase.slice(0, num);
+        currentQuestions = selected.map(q => shuffleQuestionOptions(q));
+        userAnswers = new Array(num).fill(null);
+        renderQuestions();
+        quizActive = true;
+        quizPanel.style.display = 'block';
+        correctSpan.innerText = '0';
+        resultDiv.innerHTML = '';
+    }
+
+    function computeScore() {
+        let correct = 0;
+        for (let i = 0; i < currentQuestions.length; i++) {
+            const user = userAnswers[i];
+            const correctIdx = currentQuestions[i].correct;
+            const fbDiv = document.getElementById(`fb-${i}`);
+            if (!fbDiv) continue;
+            if (user === null) {
+                fbDiv.innerHTML = `<div class="feedback feedback-wrong">❌ Sense respondre. Correcta: ${String.fromCharCode(65+correctIdx)}. ${currentQuestions[i].options[correctIdx]}</div>`;
+            } else if (user === correctIdx) {
+                correct++;
+                fbDiv.innerHTML = `<div class="feedback feedback-correct">✅ Correcte</div>`;
+            } else {
+                fbDiv.innerHTML = `<div class="feedback feedback-wrong">❌ Incorrecte. Correcta: ${String.fromCharCode(65+correctIdx)}. ${currentQuestions[i].options[correctIdx]}</div>`;
+            }
+        }
+        correctSpan.innerText = correct;
+        const percent = (correct / totalSelected * 100).toFixed(1);
+        resultDiv.innerHTML = `<div class="score-badge">🎯 Puntuació PAP: ${correct}/${totalSelected} (${percent}%)</div>`;
+        quizActive = false;
+    }
+
+    function resetQuizUI() {
+        quizActive = false;
+        quizPanel.style.display = 'none';
+        questionsArea.innerHTML = '';
+        resultDiv.innerHTML = '';
+        userAnswers = [];
+        currentQuestions = [];
+        correctSpan.innerText = '0';
+        answeredSpan.innerText = '0';
+        totalSpan.innerText = '0';
+    }
+
+    startBtn.addEventListener('click', () => {
+        resetQuizUI();
+        startQuiz();
+    });
+    resetBtn.addEventListener('click', resetQuizUI);
+    checkBtn.addEventListener('click', () => {
+        if (!quizActive && currentQuestions.length > 0) return;
+        computeScore();
+        quizActive = false;
+    });
+</script>
+</body>
+</html>
